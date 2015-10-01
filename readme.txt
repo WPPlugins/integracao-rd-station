@@ -2,10 +2,9 @@
 Contributors: Filipe Mateus do Nascimento
 Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
-
-Requires at least: 3.0
-Tested up to: 4.6
-Stable tag: 4.6
+Requires at least: 3.0.1
+Tested up to: 3.4
+Stable tag: 4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -55,36 +54,10 @@ https://github.com/ResultadosDigitais/rdstation-wp
 
 == Changelog ==
 
-= 2.4 =
-
-* Adiciona área para inserção de scripts personalizados do RD Station
-
-= 2.3.1 =
-
-* Ignorando campos do Google Captcha
-
-= 2.3 =
-
-* Atualiza a URL de POST do RD Station
-* Melhora o mapeamento de campo de email para o Contact Form 7
-
-= 2.2 =
-
-* Verifica a existência de um "post meta" antes de salvá-lo. Se o usuário estiver com o debugger habilitado em produção, alguns erros apareciam ao salvar o formulário de contato.
-
-= 2.0 =
-* Code refactor e novas funcionalidades: mapeamento de campos na integração com Gravity Forms. Agora também é possível definir o título do post como identificador da conversão nos formulários.
-
-= 1.1 =
-* Permite enviar um novo campo para o formulário, chamado "form_origem".
-
 = 1.0 =
 * Gravity Forms and Contact Form 7 support.
 
 == Upgrade Notice ==
-
-= 1.1 =
-* Permite enviar um novo campo para o formulário, chamado "form_origem".
 
 = 1.0 =
 * Gravity Forms and Contact Form 7 support.
