@@ -75,14 +75,21 @@ function rdgf_form_identifier_box() {
 
 function rdgf_form_identifier_box_content(){
     $identifier = get_post_meta(get_the_ID(), 'gf_form_identifier', true);
-    echo '<input type="text" name="gf_form_identifier" value="'.$identifier.'">';
-    echo '<span>Esse identificador irá lhe ajudar a saber o formulário de origem do lead.</span>';
+    $use_post_title = get_post_meta(get_the_ID(), 'gf_use_post_title', true); ?>
+    <input type="text" name="gf_form_identifier" value="<?php echo $identifier ?>">
+    <span>Esse identificador irá lhe ajudar a saber o formulário de origem do lead.</span><br><br>
+    <input name="gf_use_post_title" type="checkbox" <?php if (!empty($use_post_title)) echo 'checked="checked"'; ?> > Usar título do post como identificador
+
+    <?php
 }
 
 add_action( 'save_post', 'rdgf_form_identifier_box_save' );
 function rdgf_form_identifier_box_save( $post_id ) {
-  $identifier = $_POST['gf_form_identifier'];
-  update_post_meta( $post_id, 'gf_form_identifier', $identifier );
+    $identifier = $_POST['gf_form_identifier'];
+    update_post_meta( $post_id, 'gf_form_identifier', $identifier );
+
+    $use_post_title = $_POST['gf_use_post_title'];
+    update_post_meta( $post_id, 'gf_use_post_title', $use_post_title );
 }
 
 add_action( 'add_meta_boxes', 'rdgf_token_rdstation_box' );

@@ -73,14 +73,22 @@ function rdcf7_form_identifier_box() {
 
 function rdcf7_form_identifier_box_content(){
     $identifier = get_post_meta(get_the_ID(), 'form_identifier', true);
-    echo '<input type="text" name="form_identifier" value="'.$identifier.'">';
-    echo '<span>Esse identificador irá lhe ajudar a saber o formulário de origem do lead.</span>';
+    $use_post_title = get_post_meta(get_the_ID(), 'use_post_title', true); ?>
+
+    <input type="text" name="form_identifier" value="<?php echo $identifier; ?>">
+    <span>Esse identificador irá lhe ajudar a saber o formulário de origem do lead.</span><br><br>
+    <input name="use_post_title" type="checkbox" <?php if (!empty($use_post_title)) echo 'checked="checked"'; ?> > Usar título do post como identificador
+
+    <?php
 }
 
 add_action( 'save_post', 'rdcf7_form_identifier_box_save' );
 function rdcf7_form_identifier_box_save( $post_id ) {
-  $identifier = $_POST['form_identifier'];
-  update_post_meta( $post_id, 'form_identifier', $identifier );
+    $identifier = $_POST['form_identifier'];
+    update_post_meta( $post_id, 'form_identifier', $identifier );
+
+    $use_post_title = $_POST['use_post_title'];
+    update_post_meta( $post_id, 'use_post_title', $use_post_title );
 }
 
 add_action( 'add_meta_boxes', 'rdcf7_token_rdstation_box' );
