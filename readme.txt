@@ -4,7 +4,7 @@ Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 
 Requires at least: 3.0
-Tested up to: 4.1
+Tested up to: 4.3.1
 Stable tag: 4.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -54,6 +54,9 @@ https://github.com/ResultadosDigitais/rdstation-wp
 2. Gravity Forms
 
 == Changelog ==
+
+= 2.0 =
+* Code refactor e novas funcionalidades: mapeamento de campos na integração com Gravity Forms. Agora também é possível definir o título do post como identificador da conversão nos formulários.
 
 = 1.1 =
 * Permite enviar um novo campo para o formulário, chamado "form_origem".
