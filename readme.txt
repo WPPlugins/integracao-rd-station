@@ -55,6 +55,10 @@ https://github.com/ResultadosDigitais/rdstation-wp
 
 == Changelog ==
 
+= 2.2 =
+
+* Verifica a existência de um "post meta" antes de salvá-lo. Se o usuário estiver com o debugger habilitado em produção, alguns erros apareciam ao salvar o formulário de contato.
+
 = 2.0 =
 * Code refactor e novas funcionalidades: mapeamento de campos na integração com Gravity Forms. Agora também é possível definir o título do post como identificador da conversão nos formulários.
 
