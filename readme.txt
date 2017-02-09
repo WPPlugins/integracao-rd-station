@@ -4,8 +4,8 @@ Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 
 Requires at least: 3.0
-Tested up to: 4.3.1
-Stable tag: 4.3
+Tested up to: 4.6
+Stable tag: 4.6
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -54,6 +54,15 @@ https://github.com/ResultadosDigitais/rdstation-wp
 2. Gravity Forms
 
 == Changelog ==
+
+= 2.3.1 =
+
+* Ignorando campos do Google Captcha
+
+= 2.3 =
+
+* Atualiza a URL de POST do RD Station
+* Melhora o mapeamento de campo de email para o Contact Form 7
 
 = 2.2 =
 
