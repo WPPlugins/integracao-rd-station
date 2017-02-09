@@ -4,7 +4,7 @@
 Plugin Name: 	Integração RD Station
 Plugin URI: 	https://wordpress.org/plugins/integracao-rdstation
 Description:  Integre seus formulários de contato do WordPress com o RD Station
-Version:      2.3.2
+Version:      2.4.2
 Author:       Resultados Digitais
 Author URI:   http://resultadosdigitais.com.br
 License:      GPL2
@@ -28,6 +28,7 @@ along with Integração RD Station. If not, see https://www.gnu.org/licenses/gpl
 require_once( ABSPATH . 'wp-admin/includes/plugin.php' );
 require_once('RD_Custom_Post_Type.php');
 require_once('lead-conversion.php');
+require_once('metaboxes/add_custom_scripts.php');
 
 function enqueue_rd_admin_style($hook) {
     if ( 'post.php' != $hook ) return;
