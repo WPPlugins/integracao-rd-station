@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 add_action( 'admin_menu', 'rdstation_menu' );
 function rdstation_menu() {
   global $rdsm_settings_page;

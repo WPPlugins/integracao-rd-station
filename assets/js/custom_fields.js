@@ -4,7 +4,7 @@ function RDSMCustomFields() {
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { action: 'rdsm-authorization-check' },
+      data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
         if (data.token) {
           displayConnectedAccountElements();
@@ -20,7 +20,11 @@ function RDSMCustomFields() {
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { action: 'rdsm-custom-fields', form_id: form_id, type: type, post_id: post_id },
+      data: rdsmBuildAjaxData('customFields', {
+        form_id: form_id,
+        type: type,
+        post_id: post_id
+      }),
       success: function(data) {
         if (data != null){
           renderFieldMapping(data, type, form_id);

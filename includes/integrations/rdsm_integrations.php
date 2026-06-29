@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class RDSMIntegrations {
   public function get($type){
     $args = array(

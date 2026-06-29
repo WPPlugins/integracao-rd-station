@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 $setup = new RDCustomPostType('rdcf7');
 $setup->acronym = 'CF7';
 $setup->name = 'Contact Form 7';

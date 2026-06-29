@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once('rdsm_api.php');
 
 class RDSMFieldsAPI {
@@ -10,12 +15,12 @@ class RDSMFieldsAPI {
       throw new InvalidArgumentException("You must provide a valid RDSMUserCredentials object", 1);
     }
 
-    $api = new RDSMAPI(API_URL, $user_credentials);
+    $api = new RDSMAPI(RDSM_API_URL, $user_credentials);
     $this->api_client = $api;
   }
 
   public function contacts_fields() {
-    $response = $this->api_client->get(CONTACTS_FIELDS);    
+    $response = $this->api_client->get(RDSM_CONTACTS_FIELDS);    
     return $response;
   }
 }

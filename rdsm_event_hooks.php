@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/events/rdsm_site_initialized.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_admin_initialized.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_oauth_connected.php');
@@ -9,6 +14,7 @@ require_once(RDSM_SRC_DIR . '/events/rdsm_plugin_uninstalled.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_tracking_status_updated.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_integration_form_changed.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_integration_form_woocommerce.php');
+require_once(RDSM_SRC_DIR . '/events/rdsm_log_file.php');
 
 class RDSMEventHooks {
   public static function register($events) {
@@ -27,7 +33,8 @@ $rdsm_wp_events = array(
   new RDSMTrackingStatusUpdated,
   new RDSMSettingsPageLoaded,
   new RDSMIntegrationFormChanged,
-  new RDSMIntegrationFormWooCommerce
+  new RDSMIntegrationFormWooCommerce,
+  new RDSMLogFile
 );
 
 RDSMEventHooks::register($rdsm_wp_events);

@@ -12,10 +12,9 @@ var RDSMTrackingCode = (function RDSMTrackingCode() {
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: {
-        action: 'rdsm-update-tracking-code-status',
+      data: rdsmBuildAjaxData('updateTrackingCode', {
         checked: event.target.checked
-      }
+      })
     });
   }
 

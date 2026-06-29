@@ -1,11 +1,19 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/integrations/rdsm_integrations.php');
 
 class RDSMWoocommerceIntegration {
   const CHECKOUT_TRIGGER = 'woocommerce_checkout_order_processed';
 
   public $conversion_data;
+  private $resource;
+  private $api_client;
+  private $integrations;
 
   public function __construct($resource, $api_client) {
     $this->resource = $resource;

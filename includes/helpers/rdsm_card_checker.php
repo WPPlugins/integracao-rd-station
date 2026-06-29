@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class RDSMCardChecker {
 
   const CARD_SEPARATORS = array(

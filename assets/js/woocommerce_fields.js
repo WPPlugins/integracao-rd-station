@@ -4,7 +4,7 @@ function RDSMWooCommerceFields() {
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { action: 'rdsm-woocommerce-fields' },
+      data: rdsmBuildAjaxData('woocommerceFields'),
       success: function(data) {
         renderFieldMapping(data);
       }

@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/entities/rdsm_user_credentials.php');
 require_once(RDSM_SRC_DIR . '/client/rdsm_fields_api.php');
 require_once(RDSM_SRC_DIR . '/events/rdsm_events_interface.php');
@@ -10,7 +15,8 @@ class RDSMIntegrationFormWooCommerce implements RDSMEventsInterface {
     add_action('wp_ajax_rdsm-woocommerce-fields', array($this, 'get_fields'), 1);
   }
 
-  public function get_fields() {   
+  public function get_fields() {
+    RDSMSecurityHelper::verify_admin_ajax( 'rdsm-woocommerce-fields-nonce', 'rdsm_woocommerce_fields_nonce' );
     $select_items = array();
     $contacts_fields = $this->rdstation_fields();
     $fields = $contacts_fields["fields"];
@@ -38,7 +44,7 @@ class RDSMIntegrationFormWooCommerce implements RDSMEventsInterface {
       'cep',
       'produtos'
     );
-    
+
     return $form_fields;
   }
 

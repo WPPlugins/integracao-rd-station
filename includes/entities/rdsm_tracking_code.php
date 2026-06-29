@@ -1,5 +1,11 @@
 <?php
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 class RDSMTrackingCode {
+
   private $api;
 
   public function __construct($api_client = null) {

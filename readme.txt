@@ -1,10 +1,10 @@
 === RD Station ===
-Contributors: Filipe Mateus do Nascimento, Anderson Artur da Costa Oliveira
+Contributors: Filipe Mateus do Nascimento
 Donate link: -
 Tags: integrations, forms, contact form, rd station, resultados digitais
 Requires at least: 4.7
-Tested up to: 5.5.3
-Stable tag: 5.0.5
+Tested up to: 7.0
+Stable tag: 5.7.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -23,7 +23,8 @@ Compatible with the following forms:
 * Contact Form 7
 * Gravity Forms
 * WooCommerce (only available for the checkout form)
-* Custom Scripts: you can also add custom integrations scripts in every single page or post you want.
+
+**Note:** The custom scripts feature, which allowed adding integration scripts to pages or posts, was removed in version **5.5.0** to enhance security and prevent potential **XSS attacks**.
 
 Features:
 
@@ -40,9 +41,73 @@ More info about the version 5.0.0: [https://ajuda.rdstation.com.br/hc/pt-br/arti
 
 == Changelog ==
 
+= 5.7.4 =
+* Fixed fatal error on plugin activation caused by calling WP_Filesystem and log directory protection too early during plugin load
+* Deferred log directory setup and protection to the plugins_loaded hook, ensuring WordPress pluggable functions are available
+* Removed direct is_writable() call from config.php; writable path resolution now uses WP_Filesystem after WordPress is fully loaded
+* Replaced wp_date() with date_i18n() in log timestamps for compatibility with WordPress 4.7+
+* Added ABSPATH direct access protection to metaboxes/add_custom_scripts.php
+* Added fallback for FS_CHMOD_FILE when filesystem constants are not yet defined
+
+= 5.7.3 =
+* Fixing bug on add helpers files
+
+= 5.7.2 =
+* Fixed fatal error on plugin load when includes/helpers/rdsm_security_helper.php was missing from the installed package
+* Added bootstrap loader (includes/rdsm_bootstrap.php) with file existence checks before loading security dependencies
+* Replaced hard require in config.php with safe loading via plugin_dir_path() to improve compatibility across deploy environments
+* Admin notice is shown instead of a fatal error when required security files are missing, allowing site recovery without manual file edits
+* Added defensive fallbacks for logs, OAuth token persistence, and admin AJAX scripts when the security helper is unavailable
+
+= 5.7.0  =
+* Optimized tool selection* Optimization and refactoring of plugin security
+* New permission controls following WordPress platform best practices
+* Advanced isolation and protection of log files, reducing the exposure surface
+* Improved validation of critical configuration fields (tokens, integration data, and tracking)
+* Dedicated nonces for each administrative functionality, adding more robustness to AJAX operations
+* Updated and sanitized settings, compatibility, and templates for the latest WordPress
+
+= 5.6.0  =
+* Standardized log storage: Logs are now saved in the writable wp-content/uploads directory.
+* Dedicated log directory: Added a specific folder for better log organization.
+* Improved log structure: Reformatted for clearer and more intuitive visualization.
+* Increased log entries per file: Configurable via environment variables.
+* Log filtering: Added option to filter logs by errors or successes.
+* Visual improvements: Enhanced formatting for easier reading and interpretation.
+
+= 5.5.1  =
+* Testing plugin with 6.8.1 Wordpress version
+
+= 5.5.0 =
+* Removed feature that allowed adding custom scripts to pages and posts to improve security and prevent potential XSS attacks
+* Fixed a fatal error caused by a typo in the function name esc_html_ee(), replacing it with the correct esc_html_e()
+* Fixed deprecation warnings for dynamic properties in PHP 8.2+. Improved compatibility with newer PHP versions
+* Tested with WordPress version 6.7.1
+
+= 5.4.0 =
+* Fixing security vulnerability
+* Add input sanitization and output escaping
+* Testing plugin with 6.6.1 Wordpress version
+
+= 5.3.2 =
+* Testing plugin with 6.3.1 Wordpress version
+
+= 5.1.3 =
+* Fixing a bug in sending legal bases using Gravity Forms
+
+= 5.1.2 =
+* Update constant names
+
+= 5.1.1 =
+* Removing refresh token error from Log Screen and adding clear log button
+* Fix error in the integration with advanced fields Gravity Forms
+* More info about the version 5.1.1: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
+
+= 5.1.0 =
+* Log Screen
+
 = 5.0.5 =
 * Adding products to WooCommerce mapping fields list
-* More info about the version 5.0.5: [https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272](https://ajuda.rdstation.com.br/hc/pt-br/articles/360054981272)
 
 = 5.0.4 =
 * Sending drop-down menu from Contact Forms 7 as single text when Allow multiple selections aren't checked

@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once('integration.php');
 require_once(RDSM_SRC_DIR . '/resources/rdsm_event.php');
 require_once(RDSM_SRC_DIR . '/client/rdsm_events_api.php');

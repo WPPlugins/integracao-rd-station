@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once('rdsm_api.php');
 
 class RDSMEventsAPI {
@@ -15,15 +20,15 @@ class RDSMEventsAPI {
       throw new InvalidArgumentException("You must provide a valid RDSMUserCredentials object", 1);
     }
 
-    $api = new RDSMAPI(API_URL, $user_credentials);
+    $api = new RDSMAPI(RDSM_API_URL, $user_credentials);
     $this->api_client = $api;
   }
 
   public function post($event) {
-    $body = array('body' => json_encode($event->payload));
+    $body = array('body' => wp_json_encode($event->payload, JSON_UNESCAPED_UNICODE));
     $args = array_merge($this->default_request_args, $body);
     
-    $response = $this->api_client->post(EVENTS, $args);
+    $response = $this->api_client->post(RDSM_EVENTS, $args);
 
     if (is_wp_error($response)) {
       unset($event->payload);

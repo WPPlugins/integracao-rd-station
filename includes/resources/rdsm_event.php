@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/helpers/rdsm_card_checker.php');
 
 class RDSMEvent {
@@ -120,12 +125,12 @@ class RDSMEvent {
 
     $response += array('conversion_identifier' => $conversion_identifier);
 
-    foreach ($gf_forms as $form) {      
+    foreach ($gf_forms as $form) {
       if ($form['id'] == $form_id) {
         foreach ($form['fields'] as $field) {
-          if ($field['type'] == "checkbox") {                        
-            $response = $this->get_value($response, $form_map, $form_data, $field, 'id', true, false, true, true);            
-          }else if ($field['type'] == "multiselect") {            
+          if ($field['type'] == "checkbox") {
+            $response = $this->get_value($response, $form_map, $form_data, $field, 'id', true, false, true, true);
+          }else if ($field['type'] == "multiselect") {
             $response = $this->get_value($response, $form_map, $form_data, $field, 'id', false, false, true, true);
           }else {
             $response = $this->get_value($response, $form_map, $form_data, $field, 'id', false, false, false, true);
@@ -137,22 +142,12 @@ class RDSMEvent {
   }
 
   private function get_value($response, $form_map, $form_data, $field, $identifier, $is_checkbox, $parse_to_string, $parse_to_array, $is_gravity_forms) {
-    $name = $form_map[$field[$identifier]];    
-    if(!empty($name)){          
+    $name = $form_map[$field[$identifier]];
+    if(!empty($name)){
       $value = $form_data[$field[$identifier]];
 
       if ($name == "communications" && $is_checkbox) {
-        if (!empty($value)) {
-          $response += array('legal_bases' => array(array('category' => 'communications', 'type' => 'consent', 'status' => 'granted')));
-        }else if ($is_gravity_forms){
-          foreach ($field['inputs'] as $input) {
-            $value = $form_data[$input[$identifier]];
-            if (!empty($value)) {
-              $response += array('legal_bases' => array(array('category' => 'communications', 'type' => 'consent', 'status' => 'granted')));
-              continue;
-            }
-          }
-        }
+        $response = $this->legal_bases($value, $response, $field, $form_data, $identifier, $is_gravity_forms);
       }else {
         if ($parse_to_string) {
           $value = $value[0];
@@ -162,28 +157,62 @@ class RDSMEvent {
         }
 
         if ($parse_to_array) {
-          $value = str_replace("\"", "", $value);
-          $value = str_replace("[", "", $value);
-          $value = str_replace("]", "", $value);    
-          $value = explode(",", $value);
-          
-          if ($is_checkbox && $is_gravity_forms) {
-            $values = array();
-            foreach ($field['inputs'] as $input) {
-              $item_value = $form_data[$input[$identifier]];
-              if (!empty($item_value)) {
-                array_push($values, $item_value);
-              }
-            }
-            $value = $values;
-          }
+          $value = $this->parse_to_array($value, $is_checkbox, $is_gravity_forms, $field, $form_data, $identifier);
+        }
+
+        if ($is_gravity_forms && $field['type'] == "name") {
+          $value = $this->concat_names_field($field, $form_data, $identifier);
         }
 
         $response += array($name => $value);
       }
     }
-
     return $response;
+  }
+
+  private function concat_names_field($field, $form_data, $identifier) {
+    $concat_value = "";
+    foreach ($field['inputs'] as $input) {
+      $name = $form_data[$input[$identifier]];
+      if (!empty($name)) {
+        $concat_value .= $name . ' ';
+      }
+    }
+    return $concat_value;
+  }
+
+  private function legal_bases($value, $response, $field, $form_data, $identifier, $is_gravity_forms) {
+    if (!empty($value)) {
+      $response += array('legal_bases' => array(array('category' => 'communications', 'type' => 'consent', 'status' => 'granted')));
+    }else if ($is_gravity_forms){
+      foreach ($field['inputs'] as $input) {
+        $value = $form_data[$input[$identifier]];
+        if (!empty($value)) {
+          $response += array('legal_bases' => array(array('category' => 'communications', 'type' => 'consent', 'status' => 'granted')));
+          continue;
+        }
+      }
+    }
+    return $response;
+  }
+
+  private function parse_to_array($value, $is_checkbox, $is_gravity_forms, $field, $form_data, $identifier) {
+    $value = str_replace("\"", "", $value);
+    $value = str_replace("[", "", $value);
+    $value = str_replace("]", "", $value);
+    $value = explode(",", $value);
+
+    if ($is_checkbox && $is_gravity_forms) {
+      $values = array();
+      foreach ($field['inputs'] as $input) {
+        $item_value = $form_data[$input[$identifier]];
+        if (!empty($item_value)) {
+          array_push($values, $item_value);
+        }
+      }
+      return $values;
+    }
+    return $value;
   }
 
   private function woo_commerce_payload($form_data, $post_id) {
@@ -250,19 +279,19 @@ class RDSMEvent {
 
   private function set_utmz($form_data) {
     if (isset($form_data["c_utmz"])) return $form_data["c_utmz"];
-    if (isset($_COOKIE["__utmz"])) return $_COOKIE["__utmz"];
+    if (isset($_COOKIE["__utmz"])) return sanitize_text_field(wp_unslash($_COOKIE["__utmz"]));
   }
 
   private function set_traffic_source($form_data) {
     if (isset($form_data["traffic_source"])) return $form_data["traffic_source"];
-    if (isset($_COOKIE["__trf_src"])) return $_COOKIE["__trf_src"];
+    if (isset($_COOKIE["__trf_src"])) return sanitize_text_field(wp_unslash($_COOKIE["__trf_src"]));
   }
 
   private function set_client_id($form_data) {
     if (isset($form_data["client_id"])) return $form_data["client_id"];
     if (isset($_COOKIE["rdtrk"])) {
       $client_id_format = "/(\w{8}-\w{4}-4\w{3}-\w{4}-\w{12})/";
-      preg_match($client_id_format, $_COOKIE["rdtrk"], $matches);
+      preg_match($client_id_format, sanitize_text_field(wp_unslash($_COOKIE["rdtrk"], $matches)));
       return $matches[0];
     }
   }

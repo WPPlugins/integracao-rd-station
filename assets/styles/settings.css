@@ -86,14 +86,39 @@ input:checked + .checkbox-slider:before {
   border-radius: 50%;
 }
 
+/**
+* RD Station Log Styles
+*/  
+#rdsm_log_screen.rdsm-log-output{
+  width: 100%;
+  background-color: black;
+  padding: 1em; 
+  border: 1px solid #1f10f3; 
+  height: 500px; 
+  overflow: auto;
+  padding-bottom: 150px;
+}
 
+.rdsm-log-error {
+  color: red;
+  font-family: monospace;
+}
 
+.rdsm-log-success {
+  color: green;
+  font-family: monospace;
+}
 
+.rdsm-log-timestamp {
+  color: #666;
+  font-weight: bold;
+  font-family: monospace;
+  margin-top: 1em;
+}
 
-
-
-
-
+/**
+* RD Station Log Styles Finally
+*/ 
 
 body {
   font-family: sans-serif;
@@ -150,14 +175,18 @@ body {
   margin-left: -1.4em;
 }
 
-#info_create_fields, #info_check_login, #info_mapped_fields{
+#info_create_fields, #info_check_login, #info_mapped_fields, .alert-box {
   background: antiquewhite;
   padding: 15px;
   color: #4f6d83;
   border-radius: 5px;
 }
 
-#info_check_login, #info_mapped_fields{
+#info_check_login, #info_mapped_fields, .alert-box {
   background: indianred;    
   color: white;
+}
+
+#button-log {
+  margin: 10px 2px;
 }

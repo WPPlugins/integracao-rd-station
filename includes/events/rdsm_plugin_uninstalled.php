@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/events/rdsm_events_interface.php');
 
 class RDSMPluginUninstalled implements RDSMEventsInterface {
@@ -13,6 +18,7 @@ class RDSMPluginUninstalled implements RDSMEventsInterface {
 
   public static function delete_authentication_columns() {
     delete_option('rdsm_refresh_token');
+    delete_option('rdsm_refresh_token_file_hash');
     delete_option('rdsm_access_token');
   }
 }

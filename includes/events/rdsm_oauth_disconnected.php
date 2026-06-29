@@ -1,5 +1,10 @@
 <?php
 
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
 require_once(RDSM_SRC_DIR . '/events/rdsm_events_interface.php');
 
 class RDSMOauthDisconnected implements RDSMEventsInterface {
@@ -8,10 +13,13 @@ class RDSMOauthDisconnected implements RDSMEventsInterface {
   }
 
   public function oauth_disconnected_hooks() {
+    RDSMSecurityHelper::verify_admin_ajax( 'rdsm-disconnect-oauth-nonce', 'rdsm_disconnect_oauth_nonce' );
+
     delete_option('rdsm_public_token');
     delete_option('rdsm_private_token');
     delete_option('rdsm_access_token');
     delete_option('rdsm_refresh_token');
+    delete_option('rdsm_refresh_token_file_hash');
 
     die();
   }

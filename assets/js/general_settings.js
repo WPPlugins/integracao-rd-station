@@ -13,7 +13,7 @@ function RDSMGeneralSettings() {
     jQuery.ajax({
       url: ajaxurl,
       method: 'POST',
-      data: { action: 'rdsm-authorization-check' },
+      data: rdsmBuildAjaxData('authorizationCheck'),
       success: function(data) {
         if (data.token) {
           settingElements.displayConnectedAccountElements();
